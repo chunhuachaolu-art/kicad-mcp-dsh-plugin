@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "KiCad MCP 桥接插件",
+    "description": "接入 kicad-mcp-pro 工具集，支持原理图与 PCB 检视、ERC/DRC 规则检查及生产制造文件导出。"
+  }
+}

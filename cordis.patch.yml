@@ -4,15 +4,22 @@
       config:
         serverName: "kicad"
         transport: "stdio"
-        command: !!js process.env.KICAD_MCP_CMD ?? "kicad-mcp-pro"
-        env:
-          PYTHONUTF8: "1"
-          PYTHONUNBUFFERED: "1"
-          KICAD_MCP_PROFILE: !!js process.env.KICAD_MCP_PROFILE ?? "default"
-          KICAD_MCP_LOG_LEVEL: !!js process.env.KICAD_MCP_LOG_LEVEL ?? "warning"
-          KICAD_MCP_KICAD_CLI: !!js process.env.KICAD_MCP_KICAD_CLI ?? ""
+        command: !!js process.env.KICAD_MCP_CMD || "kicad-mcp-pro"
+        cwd: !!js process.env.KICAD_MCP_CWD || ""
+        env: !!js |-
+          ({
+            PYTHONUTF8: "1",
+            PYTHONUNBUFFERED: "1",
+            KICAD_MCP_PROFILE: process.env.KICAD_MCP_PROFILE || "default",
+            KICAD_MCP_LOG_LEVEL: process.env.KICAD_MCP_LOG_LEVEL || "warning",
+            ...(process.env.KICAD_MCP_OPERATING_MODE ? { KICAD_MCP_OPERATING_MODE: process.env.KICAD_MCP_OPERATING_MODE } : {}),
+            ...(process.env.KICAD_MCP_KICAD_CLI ? { KICAD_MCP_KICAD_CLI: process.env.KICAD_MCP_KICAD_CLI } : {}),
+            ...(process.env.KICAD_MCP_PROJECT_DIR ? { KICAD_MCP_PROJECT_DIR: process.env.KICAD_MCP_PROJECT_DIR } : {}),
+          })
         failOnStartupError: false
-        toolCallTimeoutMs: 300000
+        startupTimeoutMs: !!js Number(process.env.KICAD_MCP_STARTUP_TIMEOUT_MS || 60000)
+        toolCallTimeoutMs: !!js Number(process.env.KICAD_MCP_TOOL_TIMEOUT_MS || 300000)
+        toolLoading: !!js process.env.KICAD_MCP_TOOL_LOADING || "eager"
         reconnect:
           enabled: true
           initialDelayMs: 500

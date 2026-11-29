@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "KiCad MCP bridge",
+    "description": "Expose kicad-mcp-pro tools to inspect schematics and PCBs, run ERC/DRC, and export fabrication files."
+  }
+}

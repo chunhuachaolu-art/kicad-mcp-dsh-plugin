@@ -1,19 +1,27 @@
 {
   "name": "kicad-mcp-dsh-plugin",
-  "version": "0.1.1",
-  "description": "DeepSeek Harness plugin exposing kicad-mcp-pro: let dsh agents inspect KiCad schematics/PCBs, run ERC/DRC, export BOM and fabrication outputs as mcp__kicad__* tools.",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness bundle plugin exposing kicad-mcp-pro: inspect KiCad schematics and PCBs, run ERC/DRC, review BOM/DFM, and export fabrication outputs as mcp__kicad__* tools.",
   "license": "MIT",
   "type": "module",
   "publishConfig": {
     "access": "public"
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "dsh": ">=0.2.0-0 <0.3.0-0",
+    "node": ">=24.9.0"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "cordis.patch.yml",
+    "locale/*.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ],
   "keywords": [
     "dsh-plugin",
@@ -35,10 +43,11 @@
   "bugs": {
     "url": "https://github.com/chunhuachaolu-art/kicad-mcp-dsh-plugin/issues"
   },
-  "dependencies": {
-    "@deepseek-ai/dsh-mcp-client": "0.2.1-rc.2"
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": ">=0.2.0-0 <0.3.0-0"
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
