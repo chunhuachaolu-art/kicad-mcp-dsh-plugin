@@ -14,6 +14,7 @@
             KICAD_MCP_LOG_LEVEL: process.env.KICAD_MCP_LOG_LEVEL || "warning",
             ...(process.env.KICAD_MCP_OPERATING_MODE ? { KICAD_MCP_OPERATING_MODE: process.env.KICAD_MCP_OPERATING_MODE } : {}),
             ...(process.env.KICAD_MCP_KICAD_CLI ? { KICAD_MCP_KICAD_CLI: process.env.KICAD_MCP_KICAD_CLI } : {}),
+            ...(process.env.KICAD_MCP_KICAD_TOKEN ? { KICAD_MCP_KICAD_TOKEN: process.env.KICAD_MCP_KICAD_TOKEN } : {}),
             ...(process.env.KICAD_MCP_PROJECT_DIR ? { KICAD_MCP_PROJECT_DIR: process.env.KICAD_MCP_PROJECT_DIR } : {}),
           })
         failOnStartupError: false

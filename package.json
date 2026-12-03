@@ -1,6 +1,6 @@
 {
   "name": "kicad-mcp-dsh-plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DeepSeek Harness bundle plugin exposing kicad-mcp-pro: inspect KiCad schematics and PCBs, run ERC/DRC, review BOM/DFM, and export fabrication outputs as mcp__kicad__* tools.",
   "license": "MIT",
   "type": "module",
