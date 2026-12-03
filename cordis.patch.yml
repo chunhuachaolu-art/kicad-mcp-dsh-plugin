@@ -17,7 +17,7 @@
             ...(process.env.KICAD_MCP_KICAD_TOKEN ? { KICAD_MCP_KICAD_TOKEN: process.env.KICAD_MCP_KICAD_TOKEN } : {}),
             ...(process.env.KICAD_MCP_PROJECT_DIR ? { KICAD_MCP_PROJECT_DIR: process.env.KICAD_MCP_PROJECT_DIR } : {}),
           })
-        failOnStartupError: false
+        failOnStartupError: !!js (!["0", "false", "no", "off"].includes(String(process.env.KICAD_MCP_FAIL_ON_STARTUP ?? "").trim().toLowerCase()))
         startupTimeoutMs: !!js Number(process.env.KICAD_MCP_STARTUP_TIMEOUT_MS || 60000)
         toolCallTimeoutMs: !!js Number(process.env.KICAD_MCP_TOOL_TIMEOUT_MS || 300000)
         toolLoading: !!js process.env.KICAD_MCP_TOOL_LOADING || "eager"
